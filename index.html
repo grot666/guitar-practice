@@ -46,6 +46,7 @@
       <a class="mode" href="#frets"><span class="mode-ic">▦</span><b>认识指板</b><small>空弦和第一把位的音</small></a>
       <a class="mode" href="#rhythm"><span class="mode-ic">◔</span><b>节拍器</b><small>节拍器 · 快速测早晚</small></a>
       <a class="mode wide accent2" href="#beat"><span class="mode-ic">◉</span><b>节奏训练</b><small>每一下早还是晚 · 自动诊断 · 自动加速</small></a>
+      <a class="mode wide accent" href="#blues"><span class="mode-ic">♭</span><b>布鲁斯 / 爵士音阶</b><small>先听，再看指板，再用麦克风弹——入门蓝调五声与 ii–V–I</small></a>
       <a class="mode wide" href="#arrange"><span class="mode-ic">♫</span><b>编曲入门</b><small>旋律、和弦、低音、节奏——一层一层叠起来听</small></a>
     </div>
     <div class="section-h"><h2>最近练习</h2><a href="#" id="hist-more" class="link small">全部</a></div>
@@ -314,6 +315,91 @@
       <button id="ar-reset" class="btn ghost">恢复参考和弦</button>
     </div>
     <pre id="ar-chart" class="chart" hidden></pre>
+  </section>
+
+  <!-- 布鲁斯 / 爵士音阶入门 -->
+  <section id="v-blues" class="view" hidden>
+    <div class="hero slim"><h1>布鲁斯 / 爵士音阶入门</h1><p class="muted">三步：<b>① 听</b>音阶和伴奏的感觉，<b>② 看</b>它在指板上的样子，<b>③ 弹</b>——用麦克风听你弹得对不对。前两步不用开麦克风。</p></div>
+
+    <div class="card">
+      <div class="controls">
+        <label class="field grow"><span class="lbl">调（主音）</span><select id="bl-key" aria-label="调"></select></label>
+      </div>
+      <div id="bl-scales" class="chips" role="group" aria-label="音阶"></div>
+      <p id="bl-scale-desc" class="muted small"></p>
+      <div id="bl-notes" class="bl-notes"></div>
+    </div>
+
+    <div class="card">
+      <h3><span class="bl-n">①</span> 听</h3>
+      <div class="row wrap">
+        <button id="bl-hear" class="btn primary">▶ 听这个音阶</button>
+        <span id="bl-now" class="bl-now" role="status" aria-live="polite"></span>
+      </div>
+      <p class="muted small">上行再下行一个八度，纯合成音。先别急着弹，听它是明亮、忧伤还是带点「歪」。</p>
+      <div class="field"><span class="lbl">伴奏循环（合成的低音 + 和弦 + 鼓，摇摆 / shuffle 节奏）</span>
+        <div id="bl-prog" class="seg" role="group" aria-label="伴奏类型">
+          <button data-v="blues12">12 小节布鲁斯</button><button data-v="iivi">ii–V–I 爵士</button><button data-v="vamp">单和弦循环</button>
+        </div>
+      </div>
+      <label id="bl-quick-wrap" class="small muted bl-check"><input id="bl-quick" type="checkbox"> 快变（第 2 小节换到 IV 和弦）</label>
+      <div class="bl-now-chord">
+        <div id="bl-chord" class="bl-chord">—</div>
+        <div id="bl-chord-sub" class="muted small bl-chord-sub"></div>
+      </div>
+      <div id="bl-bars" class="bl-bars"></div>
+      <div class="ar-transport">
+        <button id="bl-back" class="btn primary">▶ 播放伴奏</button>
+        <label class="tempo"><span>速度 <b id="bl-bpm">90</b></span><input id="bl-tempo" type="range" min="50" max="180" value="90"></label>
+      </div>
+      <p class="muted small">伴奏会被麦克风听到，所以「听」时不开麦克风；想跟着即兴，建议戴耳机，随便弹，不评分。</p>
+    </div>
+
+    <div class="card">
+      <h3><span class="bl-n">②</span> 看</h3>
+      <div class="field"><span class="lbl">位置（5 个方框，位置 1 是最常用的）</span><div id="bl-pos" class="seg" role="group" aria-label="把位"></div></div>
+      <div class="row wrap"><span class="small muted">显示</span>
+        <div id="bl-label" class="seg compact" role="group" aria-label="标签"><button data-v="deg">级数</button><button data-v="name">音名</button><button data-v="none">无</button></div>
+      </div>
+      <div class="bl-board-wrap"><svg id="bl-board" class="bl-board" role="img" aria-label="音阶指板图"></svg></div>
+      <div class="bl-legend small muted"><span><i class="lg-root"></i>主音（根音）</span><span><i class="lg-blue"></i>蓝调音</span><span><i class="lg-norm"></i>音阶里的音</span><span><i class="lg-out"></i>位置外</span></div>
+      <p id="bl-board-info" class="small muted"></p>
+      <p id="bl-blue-tip" class="small"></p>
+    </div>
+
+    <div id="bl-practice" class="card">
+      <h3><span class="bl-n">③</span> 弹</h3>
+      <p class="muted small">在真吉他上依次弹下面的音（标准调弦）。弹对才往下走，不计时。需要麦克风；安静一点、一个音一个音弹。</p>
+      <div class="row wrap"><button class="btn bl-start-scale">弹音阶（当前位置）</button>
+        <span id="bl-dir-wrap"><span class="small muted">方向 </span><span id="bl-dir" class="seg compact" role="group" aria-label="方向"><button data-v="up">上行</button><button data-v="down">下行</button><button data-v="both">上下</button></span></span>
+      </div>
+      <p id="bl-practice-title" class="small muted"></p>
+      <div class="bl-target-card">
+        <div id="bl-target" class="bl-target">—</div>
+        <div id="bl-target-sub" class="bl-target-sub"></div>
+      </div>
+      <div id="bl-steps" class="bl-steps" aria-label="进度"></div>
+      <div class="feedback-row"><div id="bl-feedback" class="feedback" role="status" aria-live="polite">先听一遍，再试着弹。</div></div>
+      <div class="row wrap">
+        <button id="bl-go" class="btn primary big">🎸 开始弹（需要麦克风）</button>
+        <button id="bl-hear-target" class="btn">🔊 听目标音</button>
+        <button id="bl-hear-seq" class="btn">🔊 听整段</button>
+        <button id="bl-skip" class="btn ghost">跳过这个音</button>
+      </div>
+      <p class="small muted">听到：<b id="bl-heard" class="mono dim">—</b></p>
+      <div id="bl-result" class="bl-result" hidden></div>
+    </div>
+
+    <div class="card">
+      <h3>入门乐句</h3>
+      <p class="muted small">四个原创的简单短句（A 调写法，选别的调会整体平移）。可以先听，再选「弹这个」交给第 ③ 步评分。</p>
+      <div id="bl-licks" class="bl-licks"></div>
+    </div>
+
+    <div class="card">
+      <h3>几个小提示</h3>
+      <ul id="bl-tips" class="bl-tips"></ul>
+    </div>
   </section>
 
   <!-- 记录 -->
