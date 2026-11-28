@@ -460,3 +460,59 @@ input[type=range]:disabled { opacity: .45; }
 
 .score-octave { position: relative; }
 .score-tie { position: absolute; left: -1.1rem; font-size: 1.6rem; top: -3px; }
+
+/* ---------- 布鲁斯 / 爵士音阶入门 ---------- */
+.bl-n { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--accent-bg); color: var(--accent); font-size: .9rem; margin-right: .35rem; }
+#v-blues .chips { margin-top: .2rem; }
+.bl-notes { display: flex; gap: .35rem; flex-wrap: wrap; margin-top: .4rem; }
+.bl-notes span { min-width: 52px; background: var(--card-2); border-radius: 10px; padding: .35rem .5rem; display: flex; flex-direction: column; align-items: center; }
+.bl-notes span b { font-size: 1.05rem; } .bl-notes span small { font-size: .7rem; color: var(--muted); }
+.bl-notes span.root { background: var(--accent); color: #fff; } .bl-notes span.root small { color: rgba(255,255,255,.8); }
+.bl-notes span.blue { background: color-mix(in srgb, var(--warn) 22%, var(--card-2)); box-shadow: inset 0 0 0 2px var(--warn); }
+.bl-check { display: flex; align-items: center; gap: .4rem; margin: .1rem 0 .4rem; }
+.bl-now { font-weight: 700; color: var(--accent); min-height: 1.4em; }
+.bl-now-chord { text-align: center; margin: .4rem 0 .2rem; }
+.bl-chord { font-size: 3rem; font-weight: 800; line-height: 1.1; letter-spacing: -.02em; }
+.bl-chord-sub { min-height: 2.6em; }
+.bl-bars { display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); gap: 6px; margin: .4rem 0 .6rem; }
+.bl-bar { background: var(--card-2); border-radius: 10px; padding: .4rem .2rem; text-align: center; transition: background .12s, transform .12s; }
+.bl-bar b { display: block; font-size: 1rem; } .bl-bar small { color: var(--muted); font-size: .7rem; }
+.bl-bar.on { background: var(--accent); color: #fff; transform: translateY(-2px); } .bl-bar.on small { color: rgba(255,255,255,.85); }
+.bl-board-wrap { overflow-x: auto; margin: .6rem 0 .2rem; border-radius: var(--r); background: var(--card-2); padding: .3rem; -webkit-overflow-scrolling: touch; }
+.bl-board { display: block; width: 100%; height: auto; }
+.bl-board.full { min-width: 640px; }
+.bl-box { fill: var(--accent-bg); stroke: var(--accent); stroke-width: 1.2; stroke-dasharray: 4 3; }
+.bl-dot circle { stroke: none; transition: opacity .15s; }
+.bl-dot text { fill: var(--fg); stroke: none; font-size: 9.5px; font-weight: 700; text-anchor: middle; font-family: var(--font); pointer-events: none; }
+.bl-dot.in circle { fill: var(--card); stroke: var(--muted); stroke-width: 1.5; }
+.bl-dot.out { opacity: .32; }
+.bl-dot.tone circle { stroke: var(--ok); stroke-width: 2.2; }
+.bl-dot.root circle { fill: var(--accent); stroke: var(--accent); }
+.bl-dot.root text { fill: #fff; }
+.bl-dot.blue circle { fill: var(--warn); stroke: var(--warn); }
+.bl-dot.blue text { fill: #1b1300; }
+.bl-dot.target circle { stroke: var(--ok); stroke-width: 3.5; }
+.bl-dot.pulse circle { stroke: var(--ok); stroke-width: 4; filter: drop-shadow(0 0 4px var(--ok)); }
+.bl-legend { display: flex; gap: .9rem; flex-wrap: wrap; margin: .4rem 0; }
+.bl-legend i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: .3rem; vertical-align: -1px; }
+.lg-root { background: var(--accent); } .lg-blue { background: var(--warn); } .lg-norm { background: var(--card); box-shadow: inset 0 0 0 1.5px var(--muted); } .lg-out { background: var(--card); box-shadow: inset 0 0 0 1.5px var(--muted); opacity: .35; }
+.bl-target-card { text-align: center; padding: .8rem 0 .4rem; }
+.bl-target { font-size: 4.2rem; font-weight: 800; line-height: 1; letter-spacing: -.03em; color: var(--accent); }
+.bl-target-sub { margin-top: .3rem; font-size: 1.05rem; }
+.bl-steps { display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; margin: .6rem 0; }
+.bl-steps span { min-width: 34px; text-align: center; padding: .25rem .35rem; border-radius: 8px; background: var(--card-2); color: var(--muted); font-size: .82rem; font-weight: 600; }
+.bl-steps span.hit { background: color-mix(in srgb, var(--ok) 20%, var(--card-2)); color: var(--ok); }
+.bl-steps span.retry { background: color-mix(in srgb, var(--warn) 20%, var(--card-2)); color: var(--warn); }
+.bl-steps span.skip { text-decoration: line-through; opacity: .6; }
+.bl-steps span.cur { box-shadow: inset 0 0 0 2px var(--accent); color: var(--fg); }
+.bl-result { margin-top: .8rem; padding: 1rem; border-radius: var(--r); background: var(--card-2); text-align: center; }
+.bl-result b { font-size: 1.6rem; } .bl-stars { font-size: 1.6rem; color: var(--warn); letter-spacing: .1em; }
+.bl-result p { margin: .3rem 0; }
+.bl-licks { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: .7rem; }
+.bl-lick { background: var(--card-2); border-radius: var(--r); padding: .8rem .9rem; }
+.bl-lick.on { box-shadow: inset 0 0 0 2px var(--accent); }
+.bl-lick p { margin: .25rem 0; }
+.bl-lick-h { display: flex; justify-content: space-between; align-items: center; gap: .5rem; }
+.bl-lick-notes { letter-spacing: .02em; }
+.bl-tips { margin: 0; padding-left: 1.1rem; display: grid; gap: .5rem; line-height: 1.6; }
+#bl-heard.dim { opacity: .5; }
